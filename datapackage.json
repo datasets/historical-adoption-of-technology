@@ -1,7 +1,7 @@
 {
   "name": "historical-adoption-of-technology",
   "title": "Historical adoption of technology since 1750",
-  "description": "In the US, telephones took almost 70 years to go from 1 to 50 for every 100 people; the internet took 10. The data tracks the spread of more than 100 technologies, from steam ships and tractors to MRI scanners and mobile phones, across more than 150 countries from 1750 to 2008, from the CHAT dataset by Diego Comin and Bart Hobijn.",
+  "description": "In the US, telephones took almost 70 years to go from 1 to 50 for every 100 people; the internet took 10. The data tracks the spread of more than 100 technologies, from steam ships and tractors to MRI scanners and mobile phones, across more than 150 countries from 1750 to 2004, from the CHAT dataset by Diego Comin and Bart Hobijn.",
   "licenses": [
     {
       "type": "odc-pddl",
