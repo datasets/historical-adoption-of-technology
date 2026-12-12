@@ -1,14 +1,19 @@
 {
   "name": "historical-adoption-of-technology",
-  "title": "Historical Adoption of Technology",
-  "descriptions": "Cross-country Historical Adoption of Technology for over than 150 countries since 1800 to 2008",
-  "licenses" : [
+  "title": "Historical adoption of technology since 1750",
+  "description": "In the US, telephones took almost 70 years to go from 1 to 50 for every 100 people; the internet took 10. The data tracks the spread of more than 100 technologies, from steam ships and tractors to MRI scanners and mobile phones, across 161 countries from 1750 to 2008, from the CHAT dataset by Diego Comin and Bart Hobijn.",
+  "licenses": [
     {
       "type": "odc-pddl",
       "url": "http://opendatacommons.org/licenses/pddl/"
     }
   ],
-  "keywords": [ "adoption of technology", "technology", "historical ttechnology", "CHAT"],
+  "keywords": [
+    "adoption of technology",
+    "technology",
+    "historical ttechnology",
+    "CHAT"
+  ],
   "version": "0.1.0",
   "last_updated": "2016-06-13",
   "sources": [
@@ -103,7 +108,6 @@
             "name": "internetuser",
             "type": "number"
           },
-          
           {
             "name": "irrigatedarea",
             "type": "number"
@@ -196,7 +200,6 @@
             "name": "pctmvbyarea",
             "type": "number"
           },
-          
           {
             "name": "pest_total",
             "type": "number"
@@ -273,7 +276,6 @@
             "name": "spindle_mule",
             "type": "number"
           },
-          
           {
             "name": "spindle_ring",
             "type": "number"
@@ -479,6 +481,135 @@
             "type": "number"
           }
         ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "us-adoption",
+      "title": "Telephones took 70 years to reach half of Americans; the internet took 10",
+      "resources": [
+        "historical-adoption-of-technology"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": "datum.country_name == 'United States'"
+          },
+          {
+            "calculate": "isDate(datum.year) ? year(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "filter": "datum.yr >= 1880"
+          },
+          {
+            "calculate": "toNumber(datum.telephone) / (toNumber(datum.xlpopulation) * 1000) * 100",
+            "as": "Telephone lines"
+          },
+          {
+            "calculate": "toNumber(datum.tv) / (toNumber(datum.xlpopulation) * 1000) * 100",
+            "as": "TVs"
+          },
+          {
+            "calculate": "toNumber(datum.vehicle_car) / (toNumber(datum.xlpopulation) * 1000) * 100",
+            "as": "Cars"
+          },
+          {
+            "calculate": "toNumber(datum.computer) / (toNumber(datum.xlpopulation) * 1000) * 100",
+            "as": "Computers"
+          },
+          {
+            "calculate": "toNumber(datum.internetuser) / (toNumber(datum.xlpopulation) * 1000) * 100",
+            "as": "Internet users"
+          },
+          {
+            "fold": [
+              "Telephone lines",
+              "TVs",
+              "Cars",
+              "Computers",
+              "Internet users"
+            ],
+            "as": [
+              "technology",
+              "per100"
+            ]
+          },
+          {
+            "filter": "isValid(datum.per100) && isFinite(datum.per100) && datum.per100 > 0"
+          }
+        ],
+        "mark": {
+          "type": "line"
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                1880,
+                2005
+              ]
+            },
+            "axis": {
+              "title": null,
+              "format": "d"
+            }
+          },
+          "y": {
+            "field": "per100",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                0,
+                100
+              ]
+            },
+            "axis": {
+              "title": "Per 100 people in the US"
+            }
+          },
+          "color": {
+            "field": "technology",
+            "type": "nominal",
+            "sort": [
+              "Telephone lines",
+              "Cars",
+              "TVs",
+              "Computers",
+              "Internet users"
+            ],
+            "legend": {
+              "title": null,
+              "orient": "top-left",
+              "direction": "vertical"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "technology",
+              "type": "nominal",
+              "title": "Technology"
+            },
+            {
+              "field": "yr",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "per100",
+              "type": "quantitative",
+              "format": ".0f",
+              "title": "Per 100 people"
+            }
+          ]
+        }
       }
     }
   ]
