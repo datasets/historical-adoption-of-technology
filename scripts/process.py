@@ -3,7 +3,7 @@
 
 import urllib
 
-source = 'http://www.nber.org/data/chat/FinalCHAT_72909.csv'
+source = 'https://data.nber.org/data-appendix/w15319/FinalCHAT_72909.csv'
 
 def retrieve(source):
     '''Downloades csv data to data directory

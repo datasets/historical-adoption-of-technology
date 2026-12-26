@@ -4,8 +4,9 @@
   "description": "In the US, telephones took almost 70 years to go from 1 to 50 for every 100 people; the internet took 10. The data tracks the spread of more than 100 technologies, from steam ships and tractors to MRI scanners and mobile phones, across more than 150 countries from 1750 to 2004, from the CHAT dataset by Diego Comin and Bart Hobijn.",
   "licenses": [
     {
-      "type": "odc-pddl",
-      "url": "http://opendatacommons.org/licenses/pddl/"
+      "name": "ODC-PDDL-1.0",
+      "title": "Open Data Commons Public Domain Dedication and License v1.0",
+      "path": "https://opendatacommons.org/licenses/pddl/1-0/"
     }
   ],
   "keywords": [
@@ -19,7 +20,8 @@
   "sources": [
     {
       "name": "CHAT",
-      "web": "http://www.nber.org/data/"
+      "title": "Cross-country Historical Adoption of Technology (CHAT), Comin and Hobijn, NBER working paper 15319",
+      "path": "https://data.nber.org/data-appendix/w15319/"
     }
   ],
   "resources": [
